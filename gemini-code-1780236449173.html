@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Maison Noir — Haute Gastronomy | Dhaka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Outfit:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- GSAP and ScrollTrigger for Ultra Smooth Animations -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --gold: #D4AF37;
+    --gold-light: #F3E5AB;
+    --gold-dark: #997a1e;
+    --black: #050505;
+    --ink: #0C0C0A;
+    --deep: #141412;
+    --panel: #1C1C1A;
+    --card: #262623;
+    --muted: #6B6B64;
+    --soft: #B8B8AD;
+    --cream: #F7F5F0;
+    --white: #FFFFFF;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Outfit', sans-serif;
+    --ease: cubic-bezier(0.25, 1, 0.5, 1);
+    --glow: 0 0 30px rgba(212, 175, 55, 0.25);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+    line-height: 1.6;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR REFINED */
+  #cursor {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: difference;
+  }
+
+  #cursor-ring {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+    color: var(--black);
+    background: transparent;
+    transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+  }
+
+  /* CINEMATIC LOADER */
+  #loader {
+    position: fixed;
+    inset: 0;
+    background: var(--black);
+    z-index: 10050;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .loader-logo {
+    font-family: var(--serif);
+    font-size: 4rem;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
+  }
+
+  .loader-line {
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin-top: 1.5rem;
+  }
+
+  /* NOISE OVERLAY FOR LUXURY TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  /* NAVIGATION */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 500;
+    padding: 2.5rem 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.6s var(--ease);
+  }
+
+  nav.scrolled {
+    background: rgba(5, 5, 5, 0.85);
+    backdrop-filter: blur(25px);
+    padding: 1.2rem 5vw;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-shadow: var(--glow);
+  }
+
+  .nav-center {
+    display: flex;
+    gap: 3.5rem;
+    list-style: none;
+  }
+
+  .nav-center a {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--soft);
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 6px;
+    transition: color 0.3s;
+  }
+
+  .nav-center a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.4s var(--ease);
+  }
+
+  .nav-center a:hover {
+    color: var(--gold-light);
+  }
+
+  .nav-center a:hover::after {
+    width: 100%;
+  }
+
+  .nav-btn {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    padding: 0.8rem 2rem;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+  }
+
+  .nav-btn:hover {
+    background: var(--gold);
+    color: var(--black);
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+  }
+
+  /* HERO SECTION */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    position: relative;
+    overflow: hidden;
+    perspective: 1000px;
+  }
+
+  .hero-left {
+    padding: 0 6vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: radial-gradient(circle at 0% 50%, rgba(20,20,18,0.6), transparent);
+  }
+
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-left: 1px solid rgba(212, 175, 55, 0.08);
+  }
+
+  .hero-h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--white);
+    margin-top: 1rem;
+  }
+
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  /* 3D FLOATING PLATE CONTAINER WITH PIC */
+  .plate-container-wrapper {
+    transform-style: preserve-3d;
+    transition: transform 0.2s ease-out;
+  }
+
+  .hero-plate {
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(12, 12, 10, 0.4);
+    box-shadow: 0 0 60px rgba(212, 175, 55, 0.15);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-plate img {
+    width: 90%;
+    height: 90%;
+    object-fit: cover;
+    border-radius: 50%;
+    filter: brightness(0.9) contrast(1.1);
+    animation: plateRotate 40s linear infinite;
+  }
+
+  @keyframes plateRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* STATS */
+  .hero-stats {
+    position: absolute;
+    bottom: 3rem;
+    right: 5vw;
+    display: flex;
+    gap: 3rem;
+  }
+
+  .hstat-n {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hstat-l {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* FOOD CARD REFINED WITH PHOTO */
+  .dish-card {
+    background: var(--panel);
+    border: 1px solid rgba(212, 175, 55, 0.05);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s;
+  }
+
+  .dish-img-wrapper {
+    width: 100%;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+    position: relative;
+    background: #0f0f0d;
+  }
+
+  .dish-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.75) contrast(1.1);
+    transition: transform 0.6s var(--ease), filter 0.6s;
+  }
+
+  .dish-content {
+    padding: 2.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .dish-card:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 30px rgba(212, 175, 55, 0.05);
+  }
+
+  .dish-card:hover .dish-img-wrapper img {
+    transform: scale(1.08);
+    filter: brightness(0.9) contrast(1.05);
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--ink);
+    border-block: 1px solid rgba(212, 175, 55, 0.15);
+    padding: 1.5rem 0;
+    overflow: hidden;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    width: max-content;
+  }
+
+  .marquee-item {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--soft);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .marquee-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--gold);
+  }
+
+  /* EXPERIENCE GRID WITH IMAGE */
+  .section {
+    padding: 10rem 6vw;
+  }
+
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .exp-frame {
+    background: linear-gradient(135deg, var(--panel), var(--ink));
+    aspect-ratio: 0.85;
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .exp-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7) contrast(1.1);
+    transition: transform 0.8s var(--ease);
+  }
+
+  .exp-frame:hover img {
+    transform: scale(1.05);
+  }
+
+  .exp-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: rgba(212, 175, 55, 0.1);
+    margin-top: 3rem;
+  }
+
+  .exp-feat {
+    background: var(--panel);
+    padding: 2.5rem 2rem;
+    transition: all 0.4s;
+  }
+
+  .exp-feat:hover {
+    background: var(--card);
+  }
+
+  /* MENU TABS */
+  .menu-tabs {
+    display: flex;
+    gap: 1rem;
+    margin: 4rem 0;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  }
+
+  .menu-tab {
+    background: transparent;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s;
+  }
+
+  .menu-tab.active {
+    color: var(--gold);
+  }
+
+  .menu-tab::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.4s var(--ease);
+  }
+
+  .menu-tab.active::after {
+    width: 100%;
+  }
+
+  .menu-panel {
+    display: none;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+
+  .menu-panel.active {
+    display: grid;
+  }
+
+  .dish-num {
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .dish-name {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+
+  .dish-price {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    margin-top: 1.5rem;
+    display: block;
+  }
+
+  /* CHEF SECTION WITH REALS PIC */
+  .chef-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .chef-img-col {
+    aspect-ratio: 0.85;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .chef-img-col img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.8) grayscale(0.2);
+  }
+
+  .chef-quote {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-style: italic;
+    line-height: 1.4;
+    border-left: 2px solid var(--gold);
+    padding-left: 2rem;
+    margin: 2.5rem 0;
+    color: var(--white);
+  }
+
+  /* GALLERY HZ SCROLL WITH REAL IMAGES */
+  .gallery-scroll-wrap {
+    overflow: hidden;
+    padding: 3rem 0;
+    width: 100%;
+  }
+
+  .gallery-track {
+    display: flex;
+    gap: 2.5rem;
+    padding-left: 6vw;
+  }
+
+  .gallery-item {
+    width: 400px;
+    height: 520px;
+    flex-shrink: 0;
+    position: relative;
+    background: var(--panel);
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.1);
+  }
+
+  .gallery-item img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    filter: brightness(0.7);
+    transition: transform 0.8s var(--ease), filter 0.5s;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.06);
+    filter: brightness(0.9);
+  }
+
+  .gallery-item-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2.5rem;
+    background: linear-gradient(to top, rgba(5,5,5,0.95), transparent);
+    z-index: 2;
+  }
+
+  /* REUSE UI COMPONENTS */
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-h2 {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--white);
+  }
+
+  .section-h2 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--black);
+    padding: 1.2rem 3rem;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.4s var(--ease);
+  }
+
+  /* RESERVATION FORM */
+  .res-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+  }
+
+  .res-form {
+    background: var(--panel);
+    padding: 4rem;
+    border: 1px solid rgba(212, 175, 55, 0.1);
+  }
+
+  .finput, .fselect {
+    width: 100%;
+    background: var(--black);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    padding: 1.2rem;
+    color: var(--white);
+    font-family: var(--sans);
+    margin-bottom: 1.5rem;
+    transition: border-color 0.3s;
+  }
+
+  .finput:focus, .fselect:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+
+  .fsubmit {
+    width: 100%;
+    background: var(--gold);
+    border: none;
+    padding: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--black);
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  .fsubmit:hover {
+    background: var(--gold-light);
+  }
+
+  footer {
+    background: #030302;
+    padding: 6rem 5vw 3rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--gold);
+  }
+
+  #btt {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 50px;
+    height: 50px;
+    background: var(--panel);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: 0;
+    z-index: 400;
+    transition: opacity 0.4s, background-color 0.3s;
+  }
+
+  #btt.visible {
+    opacity: 1;
+  }
+
+  #btt:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  @media (max-width: 1024px) {
+    .hero, .exp-grid, .chef-grid, .res-grid { grid-template-columns: 1fr; gap: 4rem; }
+    .menu-panel.active { grid-template-columns: 1fr; }
+    .nav-center { display: none; }
+    body { cursor: default; }
+    #cursor, #cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<div id="loader">
+  <div style="overflow:hidden;"><p class="loader-logo">Maison Noir</p></div>
+  <div class="loader-line"></div>
+</div>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">Maison Noir</a>
+  <ul class="nav-center">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#chef">Chef</a></li>
+    <li><a href="#reserve">Reserve</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Reserve</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="section-label" style="margin-bottom:1rem;">Depuis 2019 · Dhaka</p>
+    <h1 class="hero-h1">Where Memory<br>Becomes <em>a Dish</em></h1>
+    <p class="hero-body" style="margin: 2rem 0; color: var(--soft);">A sanctuary of silence and flavor — each plate is a poem. Twelve courses that trace the Ganges to the Seine. Immerse yourself in gastronomic haute couture.</p>
+    <div>
+      <a href="#reserve" class="btn-gold">Secure Your Journey</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="plate-container-wrapper">
+      <div class="hero-plate">
+        <!-- Rotating Cinematic Food Concept Plate -->
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=500" alt="Maison Noir Signature Culinary Creation">
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-n">12</span><span class="hstat-l">Symphonies</span></div>
+      <div class="hstat"><span class="hstat-n">★★★</span><span class="hstat-l">Gault&Millau</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot"></span>MICHELIN GUIDE 2025 · 3 TOQUES</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>OMAKASE COUNTER · 8 SEATS</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>CHEF'S TABLE EXPERIENCE</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>WINE CELLAR 1200 BOTTLES</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>MICHELIN GUIDE 2025 · 3 TOQUES</span>
+  </div>
+</div>
+
+<section class="section experience" id="experience">
+  <div class="exp-grid">
+    <div class="exp-visual GSAP-fade-left">
+      <div class="exp-frame">
+        <!-- Luxury Culinary Process Image -->
+        <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&q=80&w=600" alt="Plating Perfection">
+      </div>
+    </div>
+    <div class="GSAP-fade-right">
+      <p class="section-label">Philosophy</p>
+      <h2 class="section-h2">Craft, <em>Stillness</em> & <em>Fire</em></h2>
+      <p style="margin-top:2rem; color:var(--soft);">We practice slow gastronomy. Fermentation rooms, dry-aging chambers, and a kitchen that breathes with the seasons. Each dish is a meditation on terroir and technique.</p>
+      <div class="exp-features">
+        <div class="exp-feat"><h3>Farm to Fire</h3><p style="color:var(--muted); margin-top:0.5rem;">80km radius sourcing</p></div>
+        <div class="exp-feat"><h3>Open Hearth Kitchen</h3><p style="color:var(--muted); margin-top:0.5rem;">Ancient cooking rituals</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section menu-sec" id="menu">
+  <div class="GSAP-fade-up">
+    <p class="section-label">Dégustation</p>
+    <h2 class="section-h2">A Journey in <em>Six Acts</em></h2>
+  </div>
+  
+  <div class="menu-tabs GSAP-fade-up">
+    <button class="menu-tab active" onclick="switchTab('starters',this)">Prelude</button>
+    <button class="menu-tab" onclick="switchTab('mains',this)">Climax</button>
+    <button class="menu-tab" onclick="switchTab('desserts',this)">Finale</button>
+  </div>
+
+  <!-- PRELUDE ACTS -->
+  <div id="tab-starters" class="menu-panel active">
+    <div class="dish-card">
+      <div class="dish-img-wrapper">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=600" alt="Hilsa Ganges">
+      </div>
+      <div class="dish-content">
+        <div>
+          <p class="dish-num">Act I</p>
+          <h3 class="dish-name">Hilsa 'Ganges'</h3>
+          <p style="color:var(--muted)">Smoked roe, turmeric air, fermented mustard</p>
+        </div>
+        <span class="dish-price">৳1,550</span>
+      </div>
+    </div>
+    
+    <div class="dish-card">
+      <div class="dish-img-wrapper">
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&q=80&w=600" alt="Foie Gras">
+      </div>
+      <div class="dish-content">
+        <div>
+          <p class="dish-num">Act II</p>
+          <h3 class="dish-name">Foie Gras & Date</h3>
+          <p style="color:var(--muted)">Bengal date chutney, brioche perdue</p>
+        </div>
+        <span class="dish-price">৳2,250</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLIMAX ACTS -->
+  <div id="tab-mains" class="menu-panel">
+    <div class="dish-card">
+      <div class="dish-img-wrapper">
+        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&q=80&w=600" alt="Black Hilsa">
+      </div>
+      <div class="dish-content">
+        <div>
+          <p class="dish-num">Act V</p>
+          <h3 class="dish-name">Black Hilsa 'Sylhet'</h3>
+          <p style="color:var(--muted)">Mustard sabayon, caviar, smoked leek ash</p>
+        </div>
+        <span class="dish-price">৳4,200</span>
+      </div>
+    </div>
+    
+    <div class="dish-card">
+      <div class="dish-img-wrapper">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=600" alt="Wagyu Steak">
+      </div>
+      <div class="dish-content">
+        <div>
+          <p class="dish-num">Act VI</p>
+          <h3 class="dish-name">Wagyu A5 '72 Hours'</h3>
+          <p style="color:var(--muted)">Taro puree, red wine reduction, gold leaf</p>
+        </div>
+        <span class="dish-price">৳8,900</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINALE ACTS -->
+  <div id="tab-desserts" class="menu-panel">
+    <div class="dish-card">
+      <div class="dish-img-wrapper">
+        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&q=80&w=600" alt="Mishti Doi Cloud">
+      </div>
+      <div class="dish-content">
+        <div>
+          <p class="dish-num">Act IX</p>
+          <h3 class="dish-name">Mishti Doi Cloud</h3>
+          <p style="color:var(--muted)">Nitrogen-frozen yogurt, palm jaggery, rose</p>
+        </div>
+        <span class="dish-price">৳1,050</span>
+      </div>
+    </div>
+    
+    <div class="dish-card">
+      <div class="dish-img-wrapper">
+        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&q=80&w=600" alt="Dark Chocolate">
+      </div>
+      <div class="dish-content">
+        <div>
+          <p class="dish-num">Act X</p>
+          <h3 class="dish-name">Dark Chocolate 'Golapi'</h3>
+          <p style="color:var(--muted)">72% Chuao, rose ganache, black sesame</p>
+        </div>
+        <span class="dish-price">৳1,250</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chef-sec section" id="chef">
+  <div class="chef-grid">
+    <div class="chef-img-col GSAP-fade-left">
+      <!-- High Class Chef Image -->
+      <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&q=80&w=600" alt="Chef Aryan Rahman">
+    </div>
+    <div class="chef-content GSAP-fade-right">
+      <p class="section-label">L'Artisan</p>
+      <h2 class="section-h2">The <em>Alchemist</em></h2>
+      <blockquote class="chef-quote">“Cooking is ancestral prayer — I translate the whispers of Bengal into plates that echo eternity.”</blockquote>
+      <p style="color:var(--soft);">Trained at Le Cordon Bleu, former chef de partie at Noma & Épicure. Chef Aryan returned to Dhaka to build a culinary sanctuary that bridges the delta's heritage with modern French rigor.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-sec section" style="padding-inline:0;">
+  <div class="GSAP-fade-up" style="padding-left:6vw; margin-bottom:3rem;">
+    <p class="section-label">Visual Epic</p>
+    <h2 class="section-h2">The <em>Art</em> of Plating</h2>
+  </div>
+  <div class="gallery-scroll-wrap">
+    <div class="gallery-track">
+      <!-- Fixed: All Gallery Elements have High Definition Premium Images Now -->
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=500" alt="Gourmet Dish">
+        <div class="gallery-item-caption"><h3>Hilsa · Monsoon</h3><p style="color:var(--muted)">Signature dish</p></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=500" alt="Luxury Restaurant Interior">
+        <div class="gallery-item-caption"><h3>The Dining Hall</h3><p style="color:var(--muted)">28 covers only</p></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=500" alt="Wagyu Searing">
+        <div class="gallery-item-caption"><h3>Wagyu · Fire Ritual</h3><p style="color:var(--muted)">A5 grade</p></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1581014163186-305366cfbc28?auto=format&fit=crop&q=80&w=500" alt="Kitchen Action">
+        <div class="gallery-item-caption"><h3>Mise en Place</h3><p style="color:var(--muted)">Sacred kitchen</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tasting-cta GSAP-fade-up">
+  <span style="font-size:1.5rem; color:var(--gold);">✦ ✦ ✦</span>
+  <h2 style="font-family:var(--serif); font-size:3rem; margin:1rem 0;">The Complete <em>Tasting Epic</em></h2>
+  <div class="tasting-price"><span class="tasting-amount">৳9,500</span><span style="color:var(--muted); letter-spacing:2px; text-transform:uppercase; font-size:0.7rem;">per person</span></div>
+  <a href="#reserve" class="btn-gold" style="margin-top:2rem;">Reserve the Epic</a>
+</section>
+
+<section class="section reservation-sec" id="reserve">
+  <div class="res-grid">
+    <div class="GSAP-fade-left">
+      <p class="section-label">Join the Table</p>
+      <h2 class="section-h2">Reserve Your<br><em>Evening</em></h2>
+      <p style="margin-top:2rem; color:var(--soft);">Limited to 28 guests nightly. Reservations open 60 days in advance. Dress code: elegant casual or black tie.</p>
+    </div>
+    <div class="GSAP-fade-right">
+      <form class="res-form" onsubmit="event.preventDefault(); alert('Reservation Requested! Merci.');">
+        <input type="text" class="finput" placeholder="Full Name" required>
+        <input type="email" class="finput" placeholder="Email Address" required>
+        <select class="fselect">
+          <option>2 Guests</option>
+          <option>4 Guests</option>
+          <option>Private Event</option>
+        </select>
+        <button type="submit" class="fsubmit">Request Table</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-logo">Maison Noir</p>
+  <span style="color:var(--muted); font-size:0.8rem;">© 2026 Maison Noir · Haute Gastronomy</span>
+</footer>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // 1. CINEMATIC LOADER
+  window.addEventListener('load', () => {
+    const tl = gsap.timeline();
+    
+    tl.to(".loader-line", { width: "200px", duration: 1.2, ease: "power2.inOut" })
+      .to(".loader-logo", { y: -20, opacity: 1, duration: 0.8, ease: "power3.out" }, "-=0.5")
+      .to("#loader", { y: "-100%", duration: 1, ease: "power4.inOut", delay: 0.3 })
+      .from("nav", { y: -50, opacity: 0, duration: 0.8 }, "-=0.4")
+      .from(".hero-left *", { y: 40, opacity: 0, duration: 0.8, stagger: 0.15, ease: "power3.out" }, "-=0.6")
+      .from(".hero-plate", { scale: 0.8, opacity: 0, duration: 1.2, ease: "power4.out" }, "-=1");
+  });
+
+  // 2. NAV SCROLL EFFECT
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+    document.getElementById('btt').classList.toggle('visible', window.scrollY > 500);
+  });
+
+  // 3. ELASTIC KINETIC CURSOR
+  if (window.matchMedia('(pointer: fine)').matches) {
+    const cursor = document.getElementById('cursor'), ring = document.getElementById('cursor-ring');
+    
+    window.addEventListener('mousemove', (e) => {
+      gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
+      gsap.to(ring, { x: e.clientX, y: e.clientY, duration: 0.3 });
+    });
+
+    document.querySelectorAll('a, button, .dish-card, .menu-tab, .gallery-item').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        gsap.to(ring, { scale: 1.8, backgroundColor: "rgba(212, 175, 55, 0.1)", borderColor: "transparent", duration: 0.3 });
+      });
+      el.addEventListener('mouseleave', () => {
+        gsap.to(ring, { scale: 1, backgroundColor: "transparent", borderColor: "#D4AF37", duration: 0.3 });
+      });
+    });
+  }
+
+  // 4. 3D PARALLAX FOR HERO PLATE
+  const heroRight = document.querySelector('.hero-right');
+  const plateWrapper = document.querySelector('.plate-container-wrapper');
+  if(heroRight && plateWrapper) {
+    heroRight.addEventListener('mousemove', (e) => {
+      const rect = heroRight.getBoundingClientRect();
+      const x = e.clientX - rect.left - (rect.width/2);
+      const y = e.clientY - rect.top - (rect.height/2);
+      gsap.to(plateWrapper, { rotationY: x * 0.08, rotationX: -y * 0.08, duration: 0.4 });
+    });
+    heroRight.addEventListener('mouseleave', () => {
+      gsap.to(plateWrapper, { rotationY: 0, rotationX: 0, duration: 0.6 });
+    });
+  }
+
+  // 5. SCROLL TRIGGER REVEALS
+  gsap.utils.toArray('.GSAP-fade-up').forEach(el => {
+    gsap.from(el, { scrollTrigger: { trigger: el, start: "top 85%" }, y: 50, opacity: 0, duration: 1, ease: "power3.out" });
+  });
+
+  gsap.utils.toArray('.GSAP-fade-left').forEach(el => {
+    gsap.from(el, { scrollTrigger: { trigger: el, start: "top 85%" }, x: -60, opacity: 0, duration: 1, ease: "power3.out" });
+  });
+
+  gsap.utils.toArray('.GSAP-fade-right').forEach(el => {
+    gsap.from(el, { scrollTrigger: { trigger: el, start: "top 85%" }, x: 60, opacity: 0, duration: 1, ease: "power3.out" });
+  });
+
+  // Infinite Marquee Track
+  gsap.to(".marquee-track", { xPercent: -50, repeat: -1, duration: 20, ease: "none" });
+
+  // Horizontal Scroll for Gallery
+  gsap.to(".gallery-track", {
+    scrollTrigger: {
+      trigger: ".gallery-sec",
+      start: "top 70%",
+      end: "bottom top",
+      scrub: 1
+    },
+    x: () => -(document.querySelector('.gallery-track').scrollWidth - window.innerWidth + 100),
+    ease: "none"
+  });
+
+  // 6. MENU TABS SYSTEM
+  window.switchTab = (name, btn) => {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    
+    const activePanel = document.getElementById(`tab-${name}`);
+    activePanel.classList.add('active');
+    
+    // Smooth stagger reveal on tab change
+    gsap.from(activePanel.querySelectorAll('.dish-card'), { y: 30, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power2.out" });
+  };
+</script>
+</body>
+</html>
